@@ -10,7 +10,8 @@ DEFINE_MOD();
 IMPORT_SERVICE(HookService, svc_hook);
 
 DEFINE_HOOK(&daAlink_c::execute, LinkExecute);
-DEFINE_HOOK(&dBgS::GetWallCode, WallCode);
+// Hooked by name: the normal hook cannot compile with this function's const argument
+DEFINE_HOOK_SYMBOL("dBgS::GetWallCode", int(dBgS*, cBgS_PolyInfo*), WallCode);
 
 static bool sEnabled = false;
 static int sType = 0;  // number of D-pad Down presses; 0 = walls unchanged
